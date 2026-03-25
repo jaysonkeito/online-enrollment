@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NORSU BSC Clickable Campus Map</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { height: 100vh; width: 100%; }
+    </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    // Initialize the map centered on NORSU BSC
+    var map = L.map('map').setView([9.35404, 122.83669], 18);
+
+    // Add Mapbox or OSM tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 22,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Sample buildings with clickable polygons
+    var buildings = [
+        {
+            name: "Gym",
+            coordinates: [
+                [9.35410, 122.83660],
+                [9.35410, 122.83675],
+                [9.35395, 122.83675],
+                [9.35395, 122.83660]
+            ],
+            description: "NORSU BSC Gymnasium"
+        },
+        {
+            name: "CAF",
+            coordinates: [
+                [9.35380, 122.83680],
+                [9.35380, 122.83690],
+                [9.35370, 122.83690],
+                [9.35370, 122.83680]
+            ],
+            description: "NORSU BSC Cafeteria"
+        },
+        {
+            name: "Library",
+            coordinates: [
+                [9.35400, 122.83690],
+                [9.35400, 122.83700],
+                [9.35390, 122.83700],
+                [9.35390, 122.83690]
+            ],
+            description: "NORSU BSC Library"
+        }
+        // Add more buildings similarly
+    ];
+
+    buildings.forEach(function(building) {
+        var polygon = L.polygon(building.coordinates, {color: 'blue', fillOpacity: 0.3})
+            .addTo(map)
+            .bindPopup("<b>" + building.name + "</b><br>" + building.description);
+        
+        polygon.on('click', function() {
+            polygon.openPopup();
+        });
+    });
+
+</script>
+
+</body>
+</html>

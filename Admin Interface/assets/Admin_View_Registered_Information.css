@@ -1,0 +1,97 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+    padding-top: 80px; /* Adjust according to the header height */
+    padding-bottom: 50px; /* Adjust according to the footer height */
+}
+
+
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Table Styles */
+.student-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.student-info-table th, 
+.student-info-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    text-align: center;
+}
+
+.student-info-table th {
+    background-color: #004080;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+.student-info-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.student-info-table tr:hover {
+    background-color: #e9ecef;
+}
+
+/* Button Styles */
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-back {
+    padding: 10px 20px;
+    background-color: #004080;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.btn-back:hover {
+    background-color: #0066cc;
+}
+
+/* Alert Styles */
+.alert {
+    text-align: center;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #004080;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
